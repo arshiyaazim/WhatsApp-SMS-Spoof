@@ -1,0 +1,57 @@
+This script is a Python program that sends spam messages to various services, including Kitabisa, Tokopedia, PHD, Balaji, and TokoTalk. It provides different modes for sending spam, such as single number, multiple numbers, loading numbers from a file, and selecting numbers from contacts. The script uses the `requests` library to send HTTP requests to the respective services and includes error handling for failed requests. The script also includes a banner and color coding for better user interface.
+
+### API Endpoints
+
+1. **Kitabisa**:
+   - **Endpoint**: `https://core.ktbs.io/v2/user/registration/otp/{phone_number}`
+   - **Method**: GET
+   - **Description**: Sends an OTP to the specified phone number.
+
+2. **Tokopedia**:
+   - **Endpoint**: `https://accounts.tokopedia.com/otp/c/page?otp_type=116&msisdn={phone_number}&ld=https%3A%2F%2Faccounts.tokopedia.com%2Fregister%3Ftype%3Dphone%26phone%3D{}%26status%3DeyJrIjp0cnVlLCJtIjp0cnVlLCJzIjpmYWxzZSwiYm90IjpmYWxzZSwiZ2MiOmZhbHNlfQ%253D%253D`
+   - **Method**: GET
+   - **Description**: Retrieves the OTP page for the specified phone number.
+   - **Endpoint**: `https://accounts.tokopedia.com/otp/c/ajax/request-wa`
+   - **Method**: POST
+   - **Description**: Sends the OTP to the specified phone number.
+
+3. **PHD**:
+   - **Endpoint**: `https://www.phd.co.id/en/users/sendOTP`
+   - **Method**: POST
+   - **Description**: Sends an OTP to the specified phone number.
+
+4. **Balaji**:
+   - **Endpoint**: `https://api.cloud.altbalaji.com/accounts/mobile/verify?domain=ID`
+   - **Method**: POST
+   - **Description**: Verifies the phone number and sends an OTP.
+
+5. **TokoTalk**:
+   - **Endpoint**: `https://api.tokotalk.com/v1/no_auth/verifications`
+   - **Method**: POST
+   - **Description**: Sends an OTP to the specified phone number.
+
+### How the Script Works
+
+1. **Initialization**:
+   - The script initializes color codes for better user interface.
+   - It defines a `spam` class with methods to send spam messages to different services.
+
+2. **Spam Methods**:
+   - Each method in the `spam` class sends a request to the respective API endpoint to send an OTP to the specified phone number.
+   - The methods include error handling to capture and display specific errors.
+
+3. **User Interaction**:
+   - The script provides a menu for the user to choose the mode of sending spam (single number, multiple numbers, load from file, select from contacts).
+   - It also allows the user to choose the type of spam (Kitabisa, Tokopedia, PHD, Balaji, TokoTalk, or all).
+
+4. **Execution**:
+   - Based on the user's choice, the script calls the appropriate methods to send spam messages.
+   - It includes a delay between requests to avoid rate limiting.
+
+5. **Error Handling**:
+   - The script includes try-except blocks to handle potential errors during the HTTP requests, such as network issues or API changes.
+
+6. **Output**:
+   - The script prints the result of each spam attempt, indicating whether it was successful or failed.
+
+This script should now have better error handling and more detailed output, which can help in troubleshooting any issues.
